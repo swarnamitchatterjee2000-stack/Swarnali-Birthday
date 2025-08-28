@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Swarnali 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      text-align: center;
+      color: #ffeb3b;
+      text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff1744, 0 0 40px #f50057;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff1744, 0 0 40px #f50057; }
+      to { text-shadow: 0 0 20px #ff8fa3, 0 0 30px #ff4081, 0 0 60px #f50057; }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      background: red;
+      animation: float 6s linear infinite;
+    }
+
+    .balloon:before {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 30px;
+      background: #fff;
+      transform: translateX(-50%);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 1; }
+      100% { transform: translateY(-110vh) translateX(30px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday Swarnali Chatterjee 🎉</h1>
+  <canvas id="fireworks"></canvas>
+
+  <!-- Birthday Song (royalty-free version) -->
+  <audio autoplay loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Fireworks
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Particle {
+      constructor(x, y, color, size, speedX, speedY) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.size = size;
+        this.speedX = speedX;
+        this.speedY = speedY;
+        this.alpha = 1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= 0.01;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let particles = [];
+
+    function fireworks() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height / 2;
+      const colors = ["#ff1744", "#ff9100", "#ffea00", "#00e676", "#2979ff", "#d500f9"];
+      for (let i = 0; i < 100; i++) {
+        particles.push(new Particle(
+          x, y,
+          colors[Math.floor(Math.random() * colors.length)],
+          Math.random() * 3 + 2,
+          (Math.random() - 0.5) * 6,
+          (Math.random() - 0.5) * 6
+        ));
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, i) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    setInterval(fireworks, 1500);
+    animate();
+
+    // Balloons
+    function createBalloon(color, left) {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.background = color;
+      balloon.style.left = left + "px";
+      balloon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 7000);
+    }
+
+    setInterval(() => {
+      const colors = ["#ff4d6d", "#ffb703", "#3a86ff", "#8338ec", "#06d6a0"];
+      createBalloon(colors[Math.floor(Math.random() * colors.length)], Math.random() * window.innerWidth);
+    }, 1200);
+  </script>
+</body>
+</html>
